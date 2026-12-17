@@ -1,0 +1,23 @@
+{
+  "id": "/",
+  "name": "WarmWait",
+  "short_name": "WarmWait",
+  "start_url": "/patient",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#102331",
+  "background_color": "#f6f8f9",
+  "icons": [
+    {
+      "src": "/icons/warmwait-192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "/icons/warmwait-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any maskable"
+    }
+  ]
+}
