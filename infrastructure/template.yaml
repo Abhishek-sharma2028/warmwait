@@ -22,9 +22,15 @@ Parameters:
     Type: String
     Default: ''
     AllowedPattern: '(^$|^https?://[^/]+$)'
+  FrontendDelivery:
+    Type: String
+    Default: cloudfront
+    AllowedValues: [cloudfront, regional]
 Conditions:
   NamedTable: !Not [!Equals [!Ref TableName, '']]
   HasFrontendOrigin: !Not [!Equals [!Ref AdditionalFrontendOrigin, '']]
+  UseCloudFront: !Equals [!Ref FrontendDelivery, cloudfront]
+  UseRegionalFrontend: !Equals [!Ref FrontendDelivery, regional]
 Resources:
   Operations:
     Type: AWS::DynamoDB::Table
@@ -65,6 +71,7 @@ Resources:
         - {Key: Project, Value: WarmWait}
   OriginAccess:
     Type: AWS::CloudFront::OriginAccessControl
+    Condition: UseCloudFront
     Properties:
       OriginAccessControlConfig:
         Name: !Sub '${AWS::StackName}-origin'
@@ -73,6 +80,7 @@ Resources:
         SigningProtocol: sigv4
   Frontend:
     Type: AWS::CloudFront::Distribution
+    Condition: UseCloudFront
     Properties:
       DistributionConfig:
         Enabled: true
@@ -99,6 +107,7 @@ Resources:
         - {Key: Project, Value: WarmWait}
   FrontendPolicy:
     Type: AWS::S3::BucketPolicy
+    Condition: UseCloudFront
     Properties:
       Bucket: !Ref FrontendBucket
       PolicyDocument:
@@ -111,6 +120,47 @@ Resources:
             Condition:
               StringEquals:
                 AWS:SourceArn: !Sub 'arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/${Frontend}'
+  StaticApi:
+    Type: AWS::Serverless::HttpApi
+    Condition: UseRegionalFrontend
+    Properties:
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 60
+        ThrottlingRateLimit: 30
+  StaticLogs:
+    Type: AWS::Logs::LogGroup
+    Condition: UseRegionalFrontend
+    Properties:
+      LogGroupName: !Sub '/aws/lambda/${AWS::StackName}-frontend'
+      RetentionInDays: !Ref LogRetention
+  StaticRuntime:
+    Type: AWS::Serverless::Function
+    Condition: UseRegionalFrontend
+    Properties:
+      FunctionName: !Sub '${AWS::StackName}-frontend'
+      CodeUri: ../.build/lambda/
+      Handler: frontend.handler
+      Runtime: nodejs24.x
+      Architectures: [arm64]
+      Timeout: 8
+      MemorySize: 256
+      LoggingConfig:
+        LogGroup: !Ref StaticLogs
+      Environment:
+        Variables:
+          FRONTEND_BUCKET: !Ref FrontendBucket
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: s3:GetObject
+              Resource: !Sub '${FrontendBucket.Arn}/*'
+      Events:
+        Root:
+          Type: HttpApi
+          Properties: {ApiId: !Ref StaticApi, Path: '/', Method: ANY, PayloadFormatVersion: '2.0'}
+        AssetOrRoute:
+          Type: HttpApi
+          Properties: {ApiId: !Ref StaticApi, Path: '/{proxy+}', Method: ANY, PayloadFormatVersion: '2.0'}
   StaffPool:
     Type: AWS::Cognito::UserPool
     Properties:
@@ -150,10 +200,10 @@ Resources:
       IdTokenValidity: 30
       TokenValidityUnits: {AccessToken: minutes, IdToken: minutes}
       CallbackURLs:
-        - !Sub 'https://${Frontend.DomainName}/staff/login'
+        - !If [UseCloudFront, !Sub 'https://${Frontend.DomainName}/staff/login', !Sub 'https://${StaticApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}/staff/login']
         - !If [HasFrontendOrigin, !Sub '${AdditionalFrontendOrigin}/staff/login', !Ref 'AWS::NoValue']
       LogoutURLs:
-        - !Sub 'https://${Frontend.DomainName}/staff/login'
+        - !If [UseCloudFront, !Sub 'https://${Frontend.DomainName}/staff/login', !Sub 'https://${StaticApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}/staff/login']
         - !If [HasFrontendOrigin, !Sub '${AdditionalFrontendOrigin}/staff/login', !Ref 'AWS::NoValue']
   StaffDomain:
     Type: AWS::Cognito::UserPoolDomain
@@ -170,7 +220,7 @@ Resources:
         AllowHeaders: [authorization, content-type, idempotency-key]
         AllowMethods: [GET, POST, PATCH, OPTIONS]
         AllowOrigins:
-          - !Sub 'https://${Frontend.DomainName}'
+          - !If [UseCloudFront, !Sub 'https://${Frontend.DomainName}', !Sub 'https://${StaticApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}']
           - !If [HasFrontendOrigin, !Ref AdditionalFrontendOrigin, !Ref 'AWS::NoValue']
         ExposeHeaders: [x-request-id]
         MaxAge: 300
@@ -213,9 +263,15 @@ Resources:
               Action: [dynamodb:GetItem, dynamodb:Query, dynamodb:PutItem, dynamodb:DeleteItem, dynamodb:ConditionCheckItem]
               Resource: !GetAtt Operations.Arn
       Events:
-        Http:
+        ReadHttp:
           Type: HttpApi
-          Properties: {ApiId: !Ref Api, Path: '/{proxy+}', Method: ANY, PayloadFormatVersion: '2.0'}
+          Properties: {ApiId: !Ref Api, Path: '/{proxy+}', Method: GET, PayloadFormatVersion: '2.0'}
+        CreateHttp:
+          Type: HttpApi
+          Properties: {ApiId: !Ref Api, Path: '/{proxy+}', Method: POST, PayloadFormatVersion: '2.0'}
+        UpdateHttp:
+          Type: HttpApi
+          Properties: {ApiId: !Ref Api, Path: '/{proxy+}', Method: PATCH, PayloadFormatVersion: '2.0'}
         Reconcile:
           Type: Schedule
           Properties:
@@ -227,8 +283,9 @@ Outputs:
   ApiUrl:
     Value: !Sub 'https://${Api}.execute-api.${AWS::Region}.${AWS::URLSuffix}'
   FrontendUrl:
-    Value: !Sub 'https://${Frontend.DomainName}'
+    Value: !If [UseCloudFront, !Sub 'https://${Frontend.DomainName}', !Sub 'https://${StaticApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}']
   DistributionId:
+    Condition: UseCloudFront
     Value: !Ref Frontend
   FrontendBucketName:
     Value: !Ref FrontendBucket

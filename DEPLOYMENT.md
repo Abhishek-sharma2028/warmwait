@@ -36,4 +36,6 @@ For cleanup, identify the intended account, stack, distribution and artifact/hos
 
 ## Current AWS deployment state
 
-The signed-in Edge console created the private artifact bucket `warmwait-demo-build-367065217151` in Mumbai. CloudShell reported that AWS account verification is still in progress. The S3 browser upload did not accept a local file because Edge blocked the extension's file chooser access. The Lambda zip and SAM console template are prepared in `.build`. The CloudFormation app stack, managed Cognito sign-in and the AWS smoke test are pending.
+The signed-in Edge console created the private artifact bucket `warmwait-demo-build-367065217151` in Mumbai. CloudShell reported that AWS account verification is still in progress. The S3 browser upload did not accept a local file because Edge blocked the extension's file chooser access. The retry uploaded the artifacts in Edge. AWS rejected CloudFront because account verification is pending. The warmwait-demo-regional stack deployed in Mumbai with FrontendDelivery=regional. A separate regional API Gateway and static Lambda serve the frontend from private S3. The operations API, DynamoDB, Cognito, EventBridge, and CloudWatch are live. The original warmwait-demo stack is in ROLLBACK_FAILED with a nonempty staging frontend bucket. Keep the active regional stack distinct if cleaning up the failed stack.
+
+[Live site](https://q56jcp8pfc.execute-api.ap-south-1.amazonaws.com) · [API health](https://h2bg0ke63h.execute-api.ap-south-1.amazonaws.com/health)

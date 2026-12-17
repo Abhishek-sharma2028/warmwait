@@ -12,7 +12,7 @@
 | `npm run test:e2e`                                                      | Two Playwright scenarios passed in Microsoft Edge                                  |
 | `cfn-lint -t infrastructure/template.yaml -r ap-south-1`                | Passed, including SAM transform validation                                         |
 | `npm run benchmark`                                                     | Eight scenarios executed. CSV and JSON outputs written                             |
-| Cloud deployment and managed Cognito authentication                     | See the deployment status in the checklist                                         |
+| Cloud deployment and managed Cognito authentication                     | Passed on the regional deployment. Cloud HTTP smoke verified DynamoDB persistence, idempotency, denied unauthenticated access, and SPA routes. Edge verified Cognito staff sign-in, browser check-in, seat confirmation, doctor disruption, consultation completion, seat release, and the live comparison.                                         |
 
 The initial concurrent seating test allowed two groups because the fixture supplied two independently feasible zones. The final fixture takes one seat out of service so exactly one five-person group can fit. The test then verifies one reservation succeeds, the competing request receives a conflict, the seats return after service, and the second group can receive them. A concurrent doctor request similarly yields one success and one conflict. HTTP tests cover duplicate idempotency keys, unique numbering, refusal of unknown patient credentials, staff and admin boundaries, and configured facility scope.
 

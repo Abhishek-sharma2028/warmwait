@@ -15,6 +15,21 @@ const health = await (await get(api + "/health")).json();
 assert.deepEqual(health, { status: "ok", database: "dynamodb" });
 const facility = await (await get(api + "/facilities")).json();
 assert.equal(facility.facilities[0].id, "pinebridge");
+const preflight = await fetch(api + "/tokens", {
+  method: "OPTIONS",
+  headers: {
+    origin: web,
+    "access-control-request-method": "POST",
+    "access-control-request-headers": "content-type,idempotency-key",
+  },
+  signal: AbortSignal.timeout(10_000),
+});
+assert(preflight.ok, "The browser check-in preflight must succeed");
+assert.equal(preflight.headers.get("access-control-allow-origin"), web);
+assert.match(
+  preflight.headers.get("access-control-allow-headers") ?? "",
+  /idempotency-key/i,
+);
 await get(api + "/staff/dashboard", {}, 401);
 await get(api + "/tokens/" + randomUUID(), {}, 404);
 const secret = randomBytes(32).toString("hex");

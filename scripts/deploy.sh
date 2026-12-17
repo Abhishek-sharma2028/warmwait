@@ -7,6 +7,7 @@ region="${WARMWAIT_REGION:-ap-south-1}"
 stack="${WARMWAIT_STACK:-warmwait-demo}"
 environment="${WARMWAIT_ENVIRONMENT:-demo}"
 weather="${WARMWAIT_WEATHER:-open-meteo}"
+delivery="${WARMWAIT_FRONTEND_DELIVERY:-cloudfront}"
 for command in aws sam node npm curl; do
   command -v "$command" >/dev/null || { printf 'Missing prerequisite %s\n' "$command"; exit 1; }
 done
@@ -21,7 +22,7 @@ npm run build:api
 sam validate --template-file infrastructure/template.yaml --region "$region" --lint
 sam deploy --template-file infrastructure/template.yaml --stack-name "$stack" --region "$region" \
   --resolve-s3 --capabilities CAPABILITY_IAM --no-confirm-changeset --no-fail-on-empty-changeset \
-  --parameter-overrides "EnvironmentName=$environment" "WeatherProvider=$weather"
+  --parameter-overrides "EnvironmentName=$environment" "WeatherProvider=$weather" "FrontendDelivery=$delivery"
 output() {
   aws cloudformation describe-stacks --stack-name "$stack" --region "$region" \
     --query "Stacks[0].Outputs[?OutputKey=='$1'].OutputValue | [0]" --output text
@@ -39,6 +40,8 @@ npx --no-install vite build
 aws s3 sync dist/web "s3://$bucket" --exclude index.html --exclude sw.js --region "$region"
 aws s3 cp dist/web/index.html "s3://$bucket/index.html" --cache-control no-cache --content-type text/html --region "$region"
 aws s3 cp dist/web/sw.js "s3://$bucket/sw.js" --cache-control no-cache --content-type text/javascript --region "$region"
-aws cloudfront create-invalidation --distribution-id "$(output DistributionId)" --paths '/*' --query Invalidation.Id --output text >/dev/null
+if [[ "$delivery" == cloudfront ]]; then
+  aws cloudfront create-invalidation --distribution-id "$(output DistributionId)" --paths '/*' --query Invalidation.Id --output text >/dev/null
+fi
 printf 'Frontend %s\nAPI %s\nCognito pool %s\n' "$frontend" "$VITE_API_URL" "$(output CognitoUserPoolId)"
 FRONTEND_URL="$frontend" API_URL="$VITE_API_URL" node scripts/smoke.mjs
