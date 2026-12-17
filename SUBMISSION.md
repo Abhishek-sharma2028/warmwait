@@ -35,4 +35,4 @@ AI tools · OpenAI Codex and OpenAI image generation
 - After team authorization, publish the repository and upload the YouTube video as public or unlisted. Check both links signed out.
 - Submit once for Zero Kelvin through the organizer's form before midnight IST at the end of December 20.
 
-[Verified deployment](https://q56jcp8pfc.execute-api.ap-south-1.amazonaws.com). Public repository and final YouTube links await team publication.
+[Verified deployment](https://q56jcp8pfc.execute-api.ap-south-1.amazonaws.com). [Public repository](https://github.com/Abhishek-sharma2028/warmwait) · [Unlisted AWS demo video](https://youtu.be/4WGaflUVD4g)

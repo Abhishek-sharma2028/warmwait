@@ -6,6 +6,8 @@ WarmWait is a winter-aware queue and sheltered waiting system for non-emergency 
 
 [Live AWS demo](https://q56jcp8pfc.execute-api.ap-south-1.amazonaws.com) · [API health](https://h2bg0ke63h.execute-api.ap-south-1.amazonaws.com/health)
 
+[Unlisted AWS demo video](https://youtu.be/4WGaflUVD4g)
+
 ## Try the product
 
 Install Node.js 24 and npm. Microsoft Edge is used by the browser tests. The application runs locally with a persistent SQLite database.
