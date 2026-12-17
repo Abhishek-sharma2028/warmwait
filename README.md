@@ -6,7 +6,7 @@ WarmWait is a winter-aware queue and sheltered waiting system for non-emergency 
 
 [Live AWS demo](https://q56jcp8pfc.execute-api.ap-south-1.amazonaws.com) · [API health](https://h2bg0ke63h.execute-api.ap-south-1.amazonaws.com/health)
 
-[Unlisted AWS demo video](https://youtu.be/4WGaflUVD4g)
+[Unlisted AWS demo video](https://youtu.be/AqXbBR89gls)
 
 ## Try the product
 
