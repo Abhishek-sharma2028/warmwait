@@ -1,0 +1,18 @@
+# Third-party notices
+
+| Component                                                                                           | License or attribution                                                                                                                                                                                                      |
+| --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| React, React Router, Vite, Tailwind CSS, TanStack Query, Recharts, Zod, Vitest, ESLint and Prettier | MIT. License files distributed with the packages.                                                                                                                                                                           |
+| Lucide                                                                                              | ISC with inherited MIT-licensed Feather contributions. [Lucide license](https://lucide.dev/license)                                                                                                                         |
+| TypeScript, Playwright, AWS SDK for JavaScript v3, AWS JWT Verify, esbuild transitive tooling       | See installed packages and lockfile for their individual terms. TypeScript, Playwright, AWS SDK and AWS JWT Verify use Apache-2.0. esbuild uses MIT.                                                                        |
+| Open-Meteo weather                                                                                  | Attribution shown next to operational weather data. The free endpoint is intended for eligible noncommercial use. [Open-Meteo terms](https://open-meteo.com/en/terms) · [API documentation](https://open-meteo.com/en/docs) |
+| Landing illustration                                                                                | Generated with OpenAI's built-in image generation tool for WarmWait. No real hospital is shown.                                                                                                                             |
+| Wordmark composition and install icons                                                              | Created for WarmWait. Interface typography uses the browser's available system fonts.                                                                                                                                       |
+
+The complete dependency graph is pinned in `package-lock.json`. Dependencies retain their respective copyright notices. The MIT license on WarmWait source does not replace upstream licenses.
+
+### Landing illustration prompt
+
+Built-in OpenAI image generation. Wide 7:5 landscape hero photograph for WarmWait, a hospital queue web app. Editorial architectural photography of a modern North Indian outpatient hospital waiting lounge in winter, large picture windows with frost and soft cold blue light, pale blue-grey walls, dark navy upholstered seating and warm amber overhead lighting. A senior Indian woman wearing a warm rust-colored shawl and a family attendant sitting comfortably and speaking, candid mid-distance. Well-lit, human, grounded, beautiful architectural lines, warm timber details, sober real hospital atmosphere. No lettering, logos, medical procedures, badges or graphics. Natural contemporary photography, believable details, composed to work in a cropped card.
+
+The project asset is [winter-waiting.webp](apps/web/public/images/winter-waiting.webp).

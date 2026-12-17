@@ -1,4 +1,4 @@
-import { mkdir, rm } from "node:fs/promises";
+import { copyFile, mkdir, rm } from "node:fs/promises";
 import { chromium } from "@playwright/test";
 
 const directory = ".local/rehearsal";
@@ -100,6 +100,6 @@ try {
   await browser.close();
 }
 const original = await video.path();
-await video.saveAs(directory + "/warmwait-local-rehearsal.webm");
+await copyFile(original, directory + "/warmwait-local-rehearsal.webm");
 await rm(original, { force: true });
 console.log(directory + "/warmwait-local-rehearsal.webm");
