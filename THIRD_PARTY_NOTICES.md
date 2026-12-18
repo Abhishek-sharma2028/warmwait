@@ -11,8 +11,4 @@
 
 The complete dependency graph is pinned in `package-lock.json`. Dependencies retain their respective copyright notices. The MIT license on WarmWait source does not replace upstream licenses.
 
-### Landing illustration prompt
-
-Built-in OpenAI image generation. Wide 7:5 landscape hero photograph for WarmWait, a hospital queue web app. Editorial architectural photography of a modern North Indian outpatient hospital waiting lounge in winter, large picture windows with frost and soft cold blue light, pale blue-grey walls, dark navy upholstered seating and warm amber overhead lighting. A senior Indian woman wearing a warm rust-colored shawl and a family attendant sitting comfortably and speaking, candid mid-distance. Well-lit, human, grounded, beautiful architectural lines, warm timber details, sober real hospital atmosphere. No lettering, logos, medical procedures, badges or graphics. Natural contemporary photography, believable details, composed to work in a cropped card.
-
 The project asset is [winter-waiting.webp](apps/web/public/images/winter-waiting.webp).

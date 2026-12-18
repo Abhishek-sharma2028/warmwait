@@ -69,6 +69,6 @@ Team Zero Kelvin · AWS Winter Hacks 2026
 
 Abhishek Sharma, Arvind Shekhawat, Kapil Chaudhary
 
-OpenAI Codex assisted with implementation, review, tests and documentation. OpenAI image generation created the landing illustration. See [Third-party notices](THIRD_PARTY_NOTICES.md), the [project write-up](SUBMISSION.md), and the [official-rule checklist](HACKATHON_CHECKLIST.md).
+See the [project write-up](SUBMISSION.md), [third-party notices](THIRD_PARTY_NOTICES.md), and [official-rule checklist](HACKATHON_CHECKLIST.md).
 
 WarmWait supports operational scheduling and seating. Staff assign any clinical priority according to their own authorized workflow. Consultations are estimates. The simulation uses synthetic events and makes no claim about hospital adoption or patient outcomes. Public deployment and demo evidence are tracked in the checklist.
