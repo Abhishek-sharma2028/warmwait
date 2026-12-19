@@ -10,7 +10,7 @@ The scheduling engine assigns each compatible doctor a consultation lane and use
 
 In the reproducible winter surge experiment (seed `26017`), the physical queue accumulated 957 outdoor person-minutes, conventional virtual queue 155, and WarmWait 306. WarmWait reduced physical waiting exposure by 68.0% and returned some groups earlier than the virtual baseline. Results are simulated. The separate lab exposes this trade-off in its metric table and digital twin.
 
-Team Zero Kelvin · Abhishek Sharma, Arvind Shekhawat, Kapil Chaudhary
+Team Zero Kelvin · Abhishek Sharma, Arvind Shekhawat, Kapil Chaudhary, and Niket Malik
 
 AI tools · OpenAI Codex and OpenAI image generation
 

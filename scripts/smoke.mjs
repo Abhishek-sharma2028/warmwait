@@ -82,6 +82,11 @@ for (const path of ["/", "/patient/status", "/staff/login", "/simulation"]) {
     path + " did not return the SPA shell",
   );
 }
+const hero = await get(web + "/images/winter-waiting.webp");
+assert.match(hero.headers.get("content-type") ?? "", /^image\/webp\b/i);
+const heroBytes = Buffer.from(await hero.arrayBuffer());
+assert.equal(heroBytes.toString("ascii", 0, 4), "RIFF");
+assert.equal(heroBytes.toString("ascii", 8, 12), "WEBP");
 console.log(
   "Cloud smoke passed: DynamoDB health, persistent/idempotent patient token, authorization gates and SPA refresh.",
 );

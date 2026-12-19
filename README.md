@@ -67,7 +67,7 @@ The benchmark writes CSV and JSON to `.build/benchmarks/`. [Testing](TESTING.md)
 
 Team Zero Kelvin · AWS Winter Hacks 2026
 
-Abhishek Sharma, Arvind Shekhawat, Kapil Chaudhary
+Abhishek Sharma, Arvind Shekhawat, Kapil Chaudhary, and Niket Malik
 
 See the [project write-up](SUBMISSION.md), [third-party notices](THIRD_PARTY_NOTICES.md), and [official-rule checklist](HACKATHON_CHECKLIST.md).
 

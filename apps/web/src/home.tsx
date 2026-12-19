@@ -183,7 +183,7 @@ export function About() {
           </p>
           <p>
             Built for AWS Winter Hacks 2026 by Team Zero Kelvin · Abhishek
-            Sharma, Arvind Shekhawat and Kapil Chaudhary.
+            Sharma, Arvind Shekhawat, Kapil Chaudhary, and Niket Malik.
           </p>
         </article>
       </div>

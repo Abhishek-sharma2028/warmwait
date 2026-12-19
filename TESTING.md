@@ -49,3 +49,11 @@ Travel is represented by a return-time delay without a separate time-in-transit 
 
 The local browser rehearsal records the same synthetic workflow against DynamoDB Local. Run
 ode scripts/record-rehearsal.mjs with the dev app running to reproduce it. The recording is written to .local/rehearsal/warmwait-local-rehearsal.webm and is separate from the final AWS demo.
+
+## December 19 pre-submission audit
+
+- Production build, lint, SAM validation, and npm production dependency audit passed. The dependency audit reported zero known vulnerabilities.
+- 13 unit and SQLite integration tests, 3 DynamoDB Local integration tests, and 2 Microsoft Edge end-to-end tests passed. Coverage includes queue order, seat accessibility and contention, disruption recovery, offline behavior, Hindi, CSV export, and staff and administrator access boundaries.
+- The live AWS smoke test passed, including browser CORS, persisted idempotent check-in, authorization, deep links, and verified WebP image bytes. A fresh mobile-width browser also confirmed patient check-in, reload persistence, in-app notification acknowledgement, cancellation, staff route protection, and the three-policy simulation. A fresh browser confirmed the deployed four-person credits and Cognito hosted sign-in redirect. Authenticated staff mutations were rerun in the local browser suite; the earlier regional AWS test exercised the authenticated Cognito and staff workflow.
+- All eight benchmark scenarios ran again. The winter surge returned 957 physical, 155 virtual, and 306 WarmWait outdoor person-minutes.
+- The public repository and 97-second unlisted video opened signed out. The official team roster includes Abhishek Sharma, Arvind Shekhawat, Kapil Chaudhary, and Niket Malik. Receipt and individual eligibility remain separate from this technical audit.
